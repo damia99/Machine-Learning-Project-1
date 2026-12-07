@@ -1,0 +1,22 @@
+# Virtual environments
+.venv/
+.venv310/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Dataset
+lingspam_public/
+*.zip
+
+# Generated figures and results
+figures/
+
+# IDE settings
+.vscode/
+
+# Environment variables
+.env
