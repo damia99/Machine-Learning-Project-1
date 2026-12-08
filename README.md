@@ -208,16 +208,7 @@ Generated CSV results are stored in `results/`.
 
 Generated graphs are stored in `figures/`.
 
-## GitHub Collaboration
 
-| Branch | Purpose |
-|---|---|
-| main | Shared implementation and verified code |
-| damia | Individual contributions |
-| zarf | Individual contributions |
-| afifah | Individual contributions |
-
-Group members should work on their respective branches and submit pull requests before merging changes into the main branch.
 
 ## Project Status
 
