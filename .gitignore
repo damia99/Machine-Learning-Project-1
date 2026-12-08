@@ -1,22 +1,35 @@
-# Virtual environments
-.venv/
-.venv310/
-venv/
 
-# Python cache
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache files
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
 
-# Dataset
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Ling-Spam dataset
 lingspam_public/
-*.zip
-
-# Generated figures and results
-figures/
+lingspam_public.tar.gz
 
 # IDE settings
 .vscode/
+.idea/
 
-# Environment variables
+# Environment variables and credentials
 .env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
