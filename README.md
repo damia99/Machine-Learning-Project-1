@@ -47,8 +47,11 @@ Machine-Learning-Project-1/
 ├── experiment_3.py
 ├── experiment_4.py
 ├── run_experiments.py
+├── verify_lemmatization.py
+├── plot_metrics.py
 ├── Task_4_Experiments.ipynb
 ├── requirements.txt
+├── requirements-validated.txt
 ├── README.md
 ├── .gitignore
 │
@@ -114,7 +117,7 @@ Compare Weighted Accuracy and Total Cost Ratio against the no-filter baseline un
 
 ## Local Environment Setup
 
-Python 3.10 is used for local development.
+Use a virtual environment. The original report documents its Python 3.13.5 environment. The separate `requirements-validated.txt` records the direct dependencies in the project's local Python 3.9.0 environment used for the final repository check.
 
 Clone the repository:
 
@@ -141,7 +144,9 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Extract the Ling-Spam dataset and ensure its location matches the corpus path configured in `preprocessing.py`.
+For the recorded local Python 3.9.0 environment, use `pip install -r requirements-validated.txt` instead. The pinned requirements are not intended for Python 3.13.
+
+Extract the original Ling-Spam archive into `lingspam_public/` directly under the project folder. The four version folders (`bare`, `stop`, `lemm`, `lemm_stop`) must each contain `part1` through `part10`. Do not create new random folds or commit the dataset.
 
 ## Running Tests
 
@@ -191,22 +196,40 @@ python run_experiments.py
 
 The experiments execute sequentially, automatically passing the selected vocabulary size and preprocessing configuration to subsequent experiments.
 
+Reproduce the exploratory paired-fold lemmatization comparison in Table 4 and independently verify the 60 pooled rows against their confusion counts and no-filter baselines:
+
+```bash
+python verify_lemmatization.py
+```
+
+The script compares fold-level weighted accuracy for Bare vs. Lemm and Stop vs. Lemm_Stop at each of the three cost factors. It performs paired, two-sided t-tests with Holm adjustment across six comparisons and checks that the fold confusion counts reproduce Experiment 2. Because training folds overlap and the same cross-validation data selected the vocabulary, the significance tests are exploratory, not independent validation.
+
 ## Running in Google Colab
 
-1. Obtain access to the private GitHub repository.
-2. Download the latest repository as a ZIP file.
+1. Open the public GitHub repository.
+2. Download the latest `main` branch as a ZIP file.
 3. Open `Task_4_Experiments.ipynb` in Google Colab.
 4. Upload the repository ZIP and Ling-Spam dataset as instructed in the notebook.
 5. Run all notebook cells.
 6. Export the generated results and graphs.
 
 Both local Python scripts and Google Colab use the same shared classifier, preprocessing, feature selection and evaluation functions.
+The notebook also reproduces the paired-fold analysis after Experiment 4 and exports only the actual experimental graphs and CSV results.
 
 ## Experimental Outputs
 
-Generated CSV results are stored in `results/`.
+Generated CSV results are stored in `results/`: Experiment 1 has 18 configurations, Experiment 2 has 12, Experiment 3 has 30, and Experiment 4 compares all 60 rows with the no-filter baseline. The verification script also generates `lemmatization_fold_metrics.csv` and `lemmatization_paired_tests.csv`.
 
-Generated graphs are stored in `figures/`.
+The four actual experimental graphs used in the report are stored in `figures/`:
+
+- `experiment1_wacc.png` and `experiment1_tcr.png`
+- `experiment3_wacc.png` and `experiment3_tcr.png`
+
+`plot_metrics.py` and its `weighted_accuracy.png` and `total_cost_ratio.png` outputs are simulated demonstrations for testing only. They are not the experimental graphs or evidence used in the report.
+
+The selected vocabulary size is 100 (mean TCR 3.676), and the selected preprocessing configuration is Lemm (mean TCR 4.104). The observed learning curves peak at 40% training. All 20 configurations with λ = 99 fall below the no-filter baseline (TCR < 1), despite high weighted accuracy; all 40 configurations with λ = 1 or 9 exceed the baseline.
+
+The local validation run completed `test_metrics.py`, `test_integration.py`, `run_experiments.py`, and `verify_lemmatization.py` using the original corpus. The eight previously saved CSV files matched the rerun project results; the six exploratory paired tests also matched the final report to its displayed precision. No classifier or experiment parameters were changed.
 
 
 
@@ -217,10 +240,10 @@ Generated graphs are stored in `figures/`.
 - [x] Task 3 – Performance Measurements
 - [x] Integration Testing
 - [x] Task 4 – Experimental Implementation
-- [ ] Complete Experimental Execution
-- [ ] Validate Experimental Results
-- [ ] Results and Discussion
-- [ ] Final Report
+- [x] Complete Experimental Execution
+- [x] Validate Experimental Results
+- [x] Results and Discussion
+- [x] Final Report
 
 ## Reference
 
